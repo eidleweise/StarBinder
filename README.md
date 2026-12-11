@@ -22,9 +22,6 @@ Run the local automated tests with:
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-Application logs are written to a dedicated per-user `StarBinder/logs`
-directory and rotated at 5 MiB, retaining up to five previous log files:
-
-* Linux: `~/.local/state/starbinder/logs/`
-* macOS: `~/Library/Logs/StarBinder/`
-* Windows: `%LOCALAPPDATA%\StarBinder\logs\`
+Application logs are written to the project-local `logs/` directory and
+rotated at 5 MiB, retaining up to five previous log files. The directory is
+git-ignored.

@@ -55,6 +55,7 @@ class Profile:
     profile_name: str | None
     header: CustomisationUIHeader | None
     action_maps: list[ActionMap]
+    joystick_options: list[dict[str, str]] = field(default_factory=list)
     warnings: list[ProfileWarning] = field(default_factory=list)
     unknown_tokens: list[str] = field(default_factory=list)
     unknown_elements: list[ET.Element] = field(default_factory=list)
@@ -133,6 +134,7 @@ def parse_profile(source: str | bytes | Path) -> Profile:
 
     header: CustomisationUIHeader | None = None
     action_maps: list[ActionMap] = []
+    joystick_options: list[dict[str, str]] = []
 
     allowed_root_children = {"CustomisationUIHeader", "options", "modifiers", "actionmap"}
     for index, element in enumerate(root):
@@ -149,7 +151,10 @@ def parse_profile(source: str | bytes | Path) -> Profile:
             header = CustomisationUIHeader(attributes=dict(element.attrib))
             for child in element:
                 if child.tag == "devices":
-                    header.devices.extend(dict(device.attrib) for device in child)
+                    header.devices.extend(
+                        {"type": device.tag, **dict(device.attrib)}
+                        for device in child
+                    )
                 elif child.tag == "categories":
                     header.categories.extend(dict(category.attrib) for category in child)
                 else:
@@ -160,6 +165,9 @@ def parse_profile(source: str | bytes | Path) -> Profile:
                         f"Unknown XML element '{child.tag}' in CustomisationUIHeader was preserved.",
                         f"/ActionMaps/CustomisationUIHeader/{child.tag}",
                     )
+
+        elif element.tag == "options" and element.get("type") == "joystick":
+            joystick_options.append(dict(element.attrib))
 
         elif element.tag == "actionmap":
             action_map = ActionMap(name=element.get("name"), attributes=dict(element.attrib))
@@ -236,6 +244,7 @@ def parse_profile(source: str | bytes | Path) -> Profile:
         profile_name=profile_name,
         header=header,
         action_maps=action_maps,
+        joystick_options=joystick_options,
         warnings=warnings,
         unknown_tokens=unknown_tokens,
         unknown_elements=unknown_elements,

@@ -162,6 +162,7 @@ venv.bak/
 # Local proof-of-concept artifacts
 /spikes/
 /.nicegui/
+/logs/
 
 # Conda environments
 conda-meta/

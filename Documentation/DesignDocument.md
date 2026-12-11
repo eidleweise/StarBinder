@@ -870,7 +870,7 @@ qualification. The local native window was visually confirmed by the user.
 * Binding and name filters work independently and together as an intersection.
 * Search matches normalized input display, raw input tokens, localized text, and raw action identifiers.
 * Unknown maps/actions remain visible under `Other` or an equivalent fallback section.
-* Optional joystick/gamepad capture detects a pressed button or moved axis and uses it to search existing assignments only; it never creates or edits bindings.
+* Optional joystick/gamepad capture detects button transitions and meaningful axis movement to search existing assignments only; each detected event updates the active filter and is written to the rotating application log. Capture continues until explicitly stopped and never creates or edits bindings.
 
 ### Story 6 — Add Theme, Typography, and User Settings
 
